@@ -1,0 +1,1784 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Vaibhav Sharma — Data Analyst portfolio featuring experience, analytics tools, SQL & Power BI projects, education, and contact details."
+    />
+    <meta name="theme-color" content="#faf9f6" />
+    <title>Vaibhav Sharma | Data Analyst Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+    <!-- Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Data Labels) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS v4 compiled output + custom interactions stylesheet -->
+    <link rel="stylesheet" href="assets/css/output.css" />
+    <link rel="stylesheet" href="assets/css/custom.css" />
+  </head>
+  <body class="bg-paper text-ink antialiased selection:bg-cobalt-soft selection:text-cobalt">
+    <!-- Accessible Skip Link -->
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-white"
+    >
+      Skip to main content
+    </a>
+
+    <!-- ===================================================================
+         STICKY HEADER (Left-side Hamburger on Mobile + Clean Desktop Nav)
+         =================================================================== -->
+    <header id="siteHeader" class="site-header sticky top-0 z-50 border-b border-transparent">
+      <nav
+        class="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8"
+        aria-label="Primary navigation"
+      >
+        <!-- Left Cluster: Mobile Hamburger (opens drawer from left) + Brand Avatar -->
+        <div class="flex items-center gap-3">
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            class="hamburger-btn inline-flex md:hidden"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span class="hamburger-lines" aria-hidden="true">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </button>
+
+          <a
+            href="#home"
+            class="flex items-center gap-2.5 rounded-full pr-2 transition-opacity hover:opacity-85"
+            aria-label="Vaibhav Sharma — Back to top"
+          >
+            <img
+              src="assets/images/vaibhav-hero.jpg"
+              alt="Vaibhav Sharma avatar"
+              class="h-9 w-9 rounded-full object-cover object-top ring-2 ring-surface shadow-sm"
+            />
+            <span class="flex flex-col leading-none">
+              <span class="font-display text-base font-extrabold tracking-tight text-ink">
+                vaibhav<span class="text-cobalt">.</span>
+              </span>
+              <span class="hidden font-mono text-[10px] uppercase tracking-[0.12em] text-muted sm:block">
+                Data Analyst
+              </span>
+            </span>
+          </a>
+        </div>
+
+        <!-- Center Cluster: Desktop Navigation Links -->
+        <div class="hidden items-center gap-6 text-sm font-medium text-muted md:flex lg:gap-7">
+          <a href="#about" class="nav-link transition-colors hover:text-ink" data-nav="about">About</a>
+          <a href="#experience" class="nav-link transition-colors hover:text-ink" data-nav="experience">Experience</a>
+          <a href="#tools" class="nav-link transition-colors hover:text-ink" data-nav="tools">Tools</a>
+          <a href="#projects" class="nav-link transition-colors hover:text-ink" data-nav="projects">Projects</a>
+          <a href="#education" class="nav-link transition-colors hover:text-ink" data-nav="education">Education</a>
+          <a href="#testimonials" class="nav-link transition-colors hover:text-ink" data-nav="testimonials">Voices</a>
+        </div>
+
+        <!-- Right Cluster: Resume / Contact CTA -->
+        <div class="flex items-center gap-2.5">
+          <button
+            type="button"
+            data-open-resume
+            class="hidden items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-xs font-semibold text-ink-soft transition-colors hover:border-cobalt hover:text-cobalt lg:inline-flex cursor-pointer"
+          >
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+            </svg>
+            Resume
+          </button>
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white transition-all hover:bg-cobalt sm:px-5 sm:py-2.5"
+          >
+            <span>Let's Connect</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- ===================================================================
+         LEFT-SIDE MOBILE DRAWER NAVBAR (Slides in from Left on Mobile)
+         =================================================================== -->
+    <div id="drawerBackdrop" class="drawer-backdrop md:hidden" aria-hidden="true"></div>
+    <aside
+      id="mobileDrawer"
+      class="mobile-drawer md:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile navigation menu"
+      aria-hidden="true"
+    >
+      <!-- Drawer Profile Header -->
+      <div class="flex items-start justify-between border-b border-line bg-paper px-5 pt-6 pb-5">
+        <div class="flex items-center gap-3.5">
+          <img
+            src="assets/images/vaibhav-hero.jpg"
+            alt="Vaibhav Sharma profile portrait"
+            class="h-13 w-13 rounded-full object-cover object-top avatar-ring"
+          />
+          <div>
+            <p class="font-display text-base font-bold text-ink">Vaibhav Sharma</p>
+            <p class="text-xs font-medium text-muted">Data Analyst · BI &amp; SQL</p>
+            <span class="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-2.5 py-0.5 font-mono text-[10px] font-medium text-teal">
+              <span class="status-pulse" aria-hidden="true"></span>
+              Open to work
+            </span>
+          </div>
+        </div>
+        <button
+          id="closeDrawerBtn"
+          type="button"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-ink-soft transition-colors hover:border-cobalt hover:text-cobalt cursor-pointer"
+          aria-label="Close navigation menu"
+        >
+          <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Drawer Links -->
+      <nav class="flex-1 overflow-y-auto px-3 py-5" aria-label="Mobile section navigation">
+        <p class="mb-2.5 px-3 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+          Navigate
+        </p>
+        <div class="flex flex-col gap-1">
+          <a href="#home" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="home">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /><path d="M9 22V12h6v10" /></svg>
+              Home
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+          <a href="#about" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="about">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M20 21a8 8 0 0 0-16 0" /></svg>
+              About Me
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+          <a href="#experience" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="experience">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" /><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /></svg>
+              Experience
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+          <a href="#tools" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="tools">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>
+              Tools &amp; Stack
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+          <a href="#projects" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="projects">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18" /><path d="m19 9-5 5-4-4-3 3" /></svg>
+              Projects
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+          <a href="#education" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="education">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+              Education
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+          <a href="#testimonials" class="drawer-nav-item flex items-center justify-between rounded-xl px-3 py-2.5 text-sm font-medium text-ink-soft hover:bg-sand hover:text-ink" data-nav="testimonials">
+            <span class="flex items-center gap-3">
+              <svg class="h-4.5 w-4.5 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+              Testimonials
+            </span>
+            <span class="drawer-active-dot h-2 w-2 rounded-full bg-cobalt opacity-0 scale-50 transition-all" aria-hidden="true"></span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Drawer Footer CTAs & Quick Links -->
+      <div class="border-t border-line bg-paper p-4">
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            data-open-resume
+            class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3 py-2.5 text-xs font-semibold text-ink transition-colors hover:border-cobalt hover:text-cobalt cursor-pointer"
+          >
+            Resume
+          </button>
+          <a
+            href="#contact"
+            class="drawer-close-on-click inline-flex items-center justify-center gap-1.5 rounded-xl bg-cobalt px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-dark"
+          >
+            Contact
+          </a>
+        </div>
+        <div class="mt-3.5 flex items-center justify-between px-1 text-[11px] font-medium text-muted">
+          <span>Pune, India · Remote</span>
+          <div class="flex items-center gap-3">
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt">LinkedIn</a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-cobalt">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="main">
+      <!-- =================================================================
+           HERO SECTION
+           ================================================================= -->
+      <section id="home" class="hero-radial bg-grid-subtle relative overflow-hidden border-b border-line">
+        <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 lg:px-8 lg:py-24">
+          <!-- Hero Left Copy -->
+          <div class="reveal is-revealed">
+            <div class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface/90 px-3.5 py-1.5 shadow-sm">
+              <span class="status-pulse" aria-hidden="true"></span>
+              <span class="font-mono text-[11px] font-medium text-ink-soft">
+                Available for Data Analyst roles · Pune / Remote
+              </span>
+            </div>
+
+            <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.5rem]">
+              Turning complex data into
+              <span class="relative inline-block text-cobalt">
+                clear decisions.
+                <svg
+                  class="pointer-events-none absolute -bottom-1.5 left-0 w-full text-amber/60"
+                  viewBox="0 0 280 12"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path d="M2 9.5C72 2.5 190 2.5 278 8" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" />
+                </svg>
+              </span>
+            </h1>
+
+            <p class="mt-6 max-w-xl text-base leading-7 text-ink-soft sm:text-lg sm:leading-8">
+              Hi, I'm <strong class="font-semibold text-ink">Vaibhav Sharma</strong> — a Data Analyst with 2.5+ years of experience transforming raw spreadsheets, SQL databases, and API feeds into executive-ready Power BI dashboards and measurable business outcomes.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#projects" class="btn-primary">
+                View Case Studies
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14m0 0 6-6m-6 6-6-6" />
+                </svg>
+              </a>
+              <button type="button" data-open-resume class="btn-secondary">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <path d="M14 2v6h6M12 18v-6m0 6-3-3m3 3 3-3" />
+                </svg>
+                Resume Summary
+              </button>
+            </div>
+
+            <!-- Core Toolkit Quick Strip -->
+            <div class="mt-10 border-t border-line pt-6">
+              <p class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-muted">
+                Primary Analytics Stack
+              </p>
+              <div class="mt-3 flex flex-wrap items-center gap-2">
+                <span class="tag-pill bg-surface font-semibold text-ink">SQL / MySQL</span>
+                <span class="tag-pill bg-surface font-semibold text-ink">Power BI &amp; DAX</span>
+                <span class="tag-pill bg-surface font-semibold text-ink">Python (Pandas)</span>
+                <span class="tag-pill bg-surface font-semibold text-ink">Excel &amp; Power Query</span>
+                <span class="tag-pill bg-surface">Streamlit</span>
+                <span class="tag-pill bg-surface">Jupyter</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Right Visual: Portrait Avatar + Floating KPI Snapshot Card -->
+          <div class="reveal is-revealed relative mx-auto w-full max-w-md lg:max-w-none">
+            <div class="relative rounded-[2rem] border border-line bg-surface p-3 shadow-[0_24px_60px_-20px_rgba(15,23,42,0.16)]">
+              <div class="relative overflow-hidden rounded-[1.5rem] bg-sand aspect-[4/4.3]">
+                <img
+                  src="assets/images/vaibhav-hero.jpg"
+                  alt="Editorial portrait of Vaibhav Sharma, Data Analyst"
+                  class="h-full w-full object-cover object-top"
+                  fetchpriority="high"
+                />
+                <!-- Subtle bottom gradient for clean badge legibility -->
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-ink/55 via-ink/15 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3">
+                  <div class="rounded-xl border border-white/25 bg-ink/75 px-3.5 py-2 text-white backdrop-blur-md">
+                    <p class="font-display text-sm font-bold leading-tight">Vaibhav Sharma</p>
+                    <p class="font-mono text-[10px] text-white/80">Data Analyst · B.Tech CS</p>
+                  </div>
+                  <div class="hidden rounded-xl border border-white/25 bg-surface/95 px-3 py-2 text-right shadow-sm backdrop-blur-md sm:block">
+                    <p class="font-mono text-[10px] uppercase tracking-wider text-muted">Experience</p>
+                    <p class="font-display text-sm font-extrabold text-cobalt tabular-nums">2.5+ Yrs</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Analytics Snapshot Card -->
+            <div
+              class="mt-4 rounded-2xl border border-line bg-surface p-4 shadow-[0_18px_40px_-14px_rgba(15,23,42,0.14)] sm:absolute sm:-bottom-7 sm:-left-8 sm:mt-0 sm:w-64"
+              aria-label="Analytics workflow snapshot"
+            >
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Impact Trend</p>
+                  <p class="font-display text-sm font-bold text-ink">Insight Velocity</p>
+                </div>
+                <span class="inline-flex items-center gap-1 rounded-full bg-teal-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-teal tabular-nums">
+                  +38%
+                </span>
+              </div>
+              <div class="mt-3.5 flex h-14 items-end gap-1.5" aria-hidden="true">
+                <span class="mini-bar h-[32%] flex-1 rounded-t-md bg-cobalt/20" style="animation-delay: 80ms"></span>
+                <span class="mini-bar h-[48%] flex-1 rounded-t-md bg-cobalt/35" style="animation-delay: 140ms"></span>
+                <span class="mini-bar h-[42%] flex-1 rounded-t-md bg-cobalt/30" style="animation-delay: 200ms"></span>
+                <span class="mini-bar h-[66%] flex-1 rounded-t-md bg-cobalt/55" style="animation-delay: 260ms"></span>
+                <span class="mini-bar h-[60%] flex-1 rounded-t-md bg-cobalt/50" style="animation-delay: 320ms"></span>
+                <span class="mini-bar h-[84%] flex-1 rounded-t-md bg-cobalt/80" style="animation-delay: 380ms"></span>
+                <span class="mini-bar h-full flex-1 rounded-t-md bg-cobalt" style="animation-delay: 440ms"></span>
+              </div>
+              <div class="mt-2 flex justify-between font-mono text-[9px] uppercase tracking-wider text-muted">
+                <span>Extract</span><span>Clean</span><span>Model</span><span>Ship</span>
+              </div>
+            </div>
+
+            <!-- Floating Verification Pill (Desktop/Tablet) -->
+            <div class="hidden rounded-2xl border border-line bg-surface px-3.5 py-2.5 shadow-lg sm:flex sm:items-center sm:gap-2.5 sm:absolute sm:top-8 sm:-right-6">
+              <span class="flex h-8 w-8 items-center justify-center rounded-xl bg-amber-soft text-amber">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2z" />
+                </svg>
+              </span>
+              <div class="leading-tight">
+                <p class="font-display text-xs font-bold text-ink">18+ Dashboards</p>
+                <p class="text-[11px] text-muted">Executive &amp; Ops BI</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           HIGH-CONTRAST METRICS STRIP
+           ================================================================= -->
+      <section class="bg-ink text-white" aria-label="Key career highlights">
+        <div class="mx-auto grid max-w-6xl grid-cols-2 gap-6 px-4 py-10 sm:px-6 md:grid-cols-4 md:gap-8 lg:px-8">
+          <div class="reveal">
+            <p class="font-display text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
+              <span data-count="2.5" data-decimals="1" data-suffix="+">2.5+</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-slate-300 sm:text-sm">Years in Data Analytics</p>
+          </div>
+          <div class="reveal reveal-delay-1">
+            <p class="font-display text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
+              <span data-count="18" data-suffix="+">18+</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-slate-300 sm:text-sm">Live BI Dashboards Shipped</p>
+          </div>
+          <div class="reveal reveal-delay-2">
+            <p class="font-display text-3xl font-extrabold text-white tabular-nums sm:text-4xl">
+              <span data-count="4.2" data-decimals="1" data-suffix="M+">4.2M+</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-slate-300 sm:text-sm">Rows Cleaned &amp; Modeled</p>
+          </div>
+          <div class="reveal reveal-delay-3">
+            <p class="font-display text-3xl font-extrabold text-amber tabular-nums sm:text-4xl">
+              <span data-count="38" data-suffix="%">38%</span>
+            </p>
+            <p class="mt-1 text-xs font-medium text-slate-300 sm:text-sm">Faster Weekly Reporting</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           ABOUT SECTION
+           ================================================================= -->
+      <section id="about" class="py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+            <!-- Workspace Visual + Quote Avatar Card -->
+            <div class="reveal relative">
+              <div class="overflow-hidden rounded-3xl border border-line bg-sand shadow-[0_20px_50px_-24px_rgba(15,23,42,0.18)]">
+                <img
+                  src="assets/images/vaibhav-workspace.jpg"
+                  alt="Vaibhav's calm minimalist data analytics desk workspace"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+              <div class="card-surface mt-4 flex items-center gap-3.5 p-4 sm:max-w-sm lg:absolute lg:-bottom-6 lg:right-6 lg:mt-0">
+                <img
+                  src="assets/images/vaibhav-hero.jpg"
+                  alt="Vaibhav Sharma mini avatar"
+                  class="h-11 w-11 shrink-0 rounded-full object-cover object-top avatar-ring"
+                />
+                <p class="text-xs leading-5 text-ink-soft">
+                  <strong class="block font-display text-xs font-bold text-ink">Analytics Philosophy</strong>
+                  "Clean assumptions and honest charts beat flashy dashboards every time."
+                </p>
+              </div>
+            </div>
+
+            <!-- Bio & Approach -->
+            <div class="reveal reveal-delay-1">
+              <span class="section-kicker">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                01 / About Me
+              </span>
+              <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Bridging raw spreadsheets and real business decisions.
+              </h2>
+              <p class="mt-5 text-base leading-7 text-ink-soft">
+                I specialize in helping product, retail, and operations teams answer the questions that move revenue and cut waste. Whether it's untangling structured CSV/Excel logs, querying MySQL and SQLite tables, handling raw JSON API payloads, or building clear Power BI stories, I care deeply about accuracy from source to slide.
+              </p>
+              <p class="mt-3.5 text-base leading-7 text-ink-soft">
+                My background in computer science and applied statistics keeps my workflow repeatable — documented notebooks, automated Excel Power Query pipelines, version-controlled GitHub repos, and dashboards stakeholders can actually understand in ten seconds.
+              </p>
+
+              <!-- 3-Step Workflow Pills -->
+              <div class="mt-7 grid gap-3 sm:grid-cols-3">
+                <div class="rounded-2xl border border-line bg-surface p-4">
+                  <p class="font-mono text-[11px] font-medium text-cobalt">Step 01</p>
+                  <p class="mt-1 font-display text-sm font-bold text-ink">Frame the Question</p>
+                  <p class="mt-1 text-xs leading-5 text-muted">Align KPIs, scope, and business context upfront.</p>
+                </div>
+                <div class="rounded-2xl border border-line bg-surface p-4">
+                  <p class="font-mono text-[11px] font-medium text-cobalt">Step 02</p>
+                  <p class="mt-1 font-display text-sm font-bold text-ink">Clean &amp; Validate</p>
+                  <p class="mt-1 text-xs leading-5 text-muted">Audit nulls, duplicates, schemas, and outliers.</p>
+                </div>
+                <div class="rounded-2xl border border-line bg-surface p-4">
+                  <p class="font-mono text-[11px] font-medium text-cobalt">Step 03</p>
+                  <p class="mt-1 font-display text-sm font-bold text-ink">Visual Storytelling</p>
+                  <p class="mt-1 text-xs leading-5 text-muted">Ship labeled charts with concrete recommendations.</p>
+                </div>
+              </div>
+
+              <!-- Quick Profile Metadata -->
+              <dl class="mt-7 grid grid-cols-2 gap-4 rounded-2xl border border-line bg-sand/70 p-4 text-xs sm:grid-cols-4">
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-wider text-muted">Based In</dt>
+                  <dd class="mt-1 font-semibold text-ink">Pune, India</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-wider text-muted">Work Mode</dt>
+                  <dd class="mt-1 font-semibold text-ink">Hybrid / Remote</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-wider text-muted">Focus</dt>
+                  <dd class="mt-1 font-semibold text-ink">BI, SQL &amp; Product</dd>
+                </div>
+                <div>
+                  <dt class="font-mono text-[10px] uppercase tracking-wider text-muted">Languages</dt>
+                  <dd class="mt-1 font-semibold text-ink">English, Hindi</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           EXPERIENCE SECTION (Vertical Timeline)
+           ================================================================= -->
+      <section id="experience" class="border-y border-line bg-sand/55 py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div class="reveal">
+              <span class="section-kicker">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                02 / Career History
+              </span>
+              <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Professional Experience
+              </h2>
+              <p class="mt-2.5 max-w-xl text-sm leading-6 text-ink-soft sm:text-base">
+                Across retail analytics, SaaS reporting, and e-commerce operations — turning daily data workflows into measurable business impact.
+              </p>
+            </div>
+            <button type="button" data-open-resume class="reveal btn-secondary self-start sm:self-auto">
+              View Full Resume
+            </button>
+          </div>
+
+          <div class="timeline-rail mt-12 space-y-8">
+            <!-- Role 1 -->
+            <article class="reveal relative pl-14 md:pl-18">
+              <div
+                class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-cobalt font-display text-sm font-extrabold text-white shadow-md ring-4 ring-paper md:h-12 md:w-12"
+                aria-hidden="true"
+              >
+                FR
+              </div>
+              <div class="card-surface p-6 sm:p-7">
+                <div class="flex flex-col justify-between gap-3 border-b border-line pb-4 md:flex-row md:items-start">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-display text-xl font-bold text-ink">Data Analyst</h3>
+                      <span class="rounded-full bg-teal-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-teal">
+                        Current Role
+                      </span>
+                    </div>
+                    <p class="mt-1 text-sm font-semibold text-cobalt">
+                      FinSight Retail Analytics <span class="font-normal text-muted">· Pune / Hybrid</span>
+                    </p>
+                  </div>
+                  <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 font-mono text-xs font-medium text-ink-soft tabular-nums">
+                    Jun 2024 – Present
+                  </span>
+                </div>
+
+                <p class="mt-4 text-sm leading-6 text-ink-soft">
+                  Own end-to-end KPI reporting, pricing analytics, and regional performance modeling for 120+ retail outlets across West and South India.
+                </p>
+
+                <ul class="mt-4 space-y-2.5 text-sm leading-6 text-ink-soft">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true"></span>
+                    <span>Designed an automated <strong>Power BI Star Schema</strong> sales &amp; margin dashboard replacing 9 manual spreadsheets, cutting weekly executive reporting time by <strong>38%</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true"></span>
+                    <span>Wrote optimized <strong>SQL CTEs and window functions</strong> on 2.4M+ transaction rows to flag slow-moving SKUs, freeing an estimated <strong>₹18L</strong> in tied inventory capital.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt" aria-hidden="true"></span>
+                    <span>Built reproducible <strong>Python (Pandas &amp; Seaborn)</strong> anomaly-detection notebooks to catch billing mismatches before monthly finance close.</span>
+                  </li>
+                </ul>
+
+                <div class="mt-5 flex flex-wrap items-center gap-2 pt-1">
+                  <span class="tag-pill">Power BI &amp; DAX</span>
+                  <span class="tag-pill">SQL</span>
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">Excel Power Query</span>
+                  <span class="tag-pill">GitHub</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 2 -->
+            <article class="reveal reveal-delay-1 relative pl-14 md:pl-18">
+              <div
+                class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-ink font-display text-sm font-extrabold text-white shadow-md ring-4 ring-paper md:h-12 md:w-12"
+                aria-hidden="true"
+              >
+                MP
+              </div>
+              <div class="card-surface p-6 sm:p-7">
+                <div class="flex flex-col justify-between gap-3 border-b border-line pb-4 md:flex-row md:items-start">
+                  <div>
+                    <h3 class="font-display text-xl font-bold text-ink">Junior Data Analyst</h3>
+                    <p class="mt-1 text-sm font-semibold text-cobalt">
+                      MetricPulse Solutions <span class="font-normal text-muted">· Bengaluru / Full-Time</span>
+                    </p>
+                  </div>
+                  <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 font-mono text-xs font-medium text-ink-soft tabular-nums">
+                    Jan 2023 – May 2024
+                  </span>
+                </div>
+
+                <p class="mt-4 text-sm leading-6 text-ink-soft">
+                  Partnered with B2B SaaS customer success and growth teams to track trial conversion, onboarding drop-offs, and quarterly retention cohorts.
+                </p>
+
+                <ul class="mt-4 space-y-2.5 text-sm leading-6 text-ink-soft">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>
+                    <span>Analyzed <strong>1.1M+ MySQL event logs</strong> to identify onboarding friction points; recommended checklist tweaks that lifted 30-day activation by <strong>11.4%</strong>.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>
+                    <span>Standardized monthly board packs using <strong>Excel Pivot Tables, XLOOKUP</strong>, and dynamic named ranges with zero formula errors across 16 consecutive cycles.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber" aria-hidden="true"></span>
+                    <span>Delivered interactive <strong>Jupyter Notebook</strong> EDA decks and ad-hoc <strong>Tableau</strong> summaries for weekly product sprint reviews.</span>
+                  </li>
+                </ul>
+
+                <div class="mt-5 flex flex-wrap items-center gap-2 pt-1">
+                  <span class="tag-pill">MySQL</span>
+                  <span class="tag-pill">Microsoft Excel</span>
+                  <span class="tag-pill">Jupyter</span>
+                  <span class="tag-pill">Tableau</span>
+                  <span class="tag-pill">Statistics</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Role 3 -->
+            <article class="reveal reveal-delay-2 relative pl-14 md:pl-18">
+              <div
+                class="absolute left-0 top-1 flex h-10 w-10 items-center justify-center rounded-2xl bg-teal font-display text-sm font-extrabold text-white shadow-md ring-4 ring-paper md:h-12 md:w-12"
+                aria-hidden="true"
+              >
+                BC
+              </div>
+              <div class="card-surface p-6 sm:p-7">
+                <div class="flex flex-col justify-between gap-3 border-b border-line pb-4 md:flex-row md:items-start">
+                  <div>
+                    <h3 class="font-display text-xl font-bold text-ink">Data Analytics Intern</h3>
+                    <p class="mt-1 text-sm font-semibold text-cobalt">
+                      BrightCart Commerce <span class="font-normal text-muted">· Remote / Internship</span>
+                    </p>
+                  </div>
+                  <span class="inline-flex w-fit items-center gap-1.5 rounded-full border border-line bg-paper px-3 py-1 font-mono text-xs font-medium text-ink-soft tabular-nums">
+                    Jun 2022 – Dec 2022
+                  </span>
+                </div>
+
+                <p class="mt-4 text-sm leading-6 text-ink-soft">
+                  Supported merchandising and catalog operations by automating data collection, cleaning vendor CSVs, and prototyping lightweight reporting apps.
+                </p>
+
+                <ul class="mt-4 space-y-2.5 text-sm leading-6 text-ink-soft">
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true"></span>
+                    <span>Collected and normalized public competitor catalog data using <strong>Python web scraping</strong> and REST JSON APIs into a clean local <strong>SQLite</strong> database.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true"></span>
+                    <span>Shipped a lightweight <strong>Streamlit</strong> pricing monitor app used daily by 6 category managers to review discounts and stock alerts.</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true"></span>
+                    <span>Documented data dictionaries, naming standards, and cleaning scripts in <strong>VS Code</strong> and <strong>GitHub</strong> for smooth team handoff.</span>
+                  </li>
+                </ul>
+
+                <div class="mt-5 flex flex-wrap items-center gap-2 pt-1">
+                  <span class="tag-pill">SQLite</span>
+                  <span class="tag-pill">Streamlit</span>
+                  <span class="tag-pill">Web Scraping</span>
+                  <span class="tag-pill">JSON APIs</span>
+                  <span class="tag-pill">VS Code</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TOOLS & TECHNICAL STACK SECTION (Interactive Category Filters)
+           ================================================================= -->
+      <section id="tools" class="py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <span class="section-kicker">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                03 / Analytics Toolkit
+              </span>
+              <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Tools &amp; Technical Skills
+              </h2>
+              <p class="mt-2.5 max-w-xl text-sm leading-6 text-ink-soft sm:text-base">
+                The everyday stack I rely on to collect, clean, query, visualize, and publish trustworthy analytics work.
+              </p>
+            </div>
+
+            <!-- Interactive Category Filter Bar -->
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter tools by category">
+              <button type="button" class="filter-tab is-active" data-tool-filter="all" aria-pressed="true">All Tools (12)</button>
+              <button type="button" class="filter-tab" data-tool-filter="analysis" aria-pressed="false">Analysis &amp; Python</button>
+              <button type="button" class="filter-tab" data-tool-filter="bi" aria-pressed="false">BI &amp; Visualization</button>
+              <button type="button" class="filter-tab" data-tool-filter="database" aria-pressed="false">Databases &amp; SQL</button>
+              <button type="button" class="filter-tab" data-tool-filter="workflow" aria-pressed="false">Collection &amp; Dev</button>
+            </div>
+          </div>
+
+          <div id="toolsGrid" class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <!-- 1. Microsoft Excel -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="analysis">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M9 21V9" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-teal tabular-nums">95%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Microsoft Excel</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Pivot Tables, Power Query, XLOOKUP, Macros &amp; KPI trackers.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-teal" style="--fill: 95%"></div>
+              </div>
+            </div>
+
+            <!-- 2. SQL -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="database">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt-soft text-cobalt">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5v14a9 3 0 0 0 18 0V5" /><path d="M3 12a9 3 0 0 0 18 0" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-cobalt tabular-nums">92%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">SQL</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Complex JOINs, CTEs, window functions &amp; cohort queries.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-cobalt" style="--fill: 92%"></div>
+              </div>
+            </div>
+
+            <!-- 3. Power BI -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="bi">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-soft text-amber">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 20V10M12 20V4M6 20v-6" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-amber tabular-nums">90%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Power BI</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">DAX measures, Star Schema models, drill-throughs &amp; RLS.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-amber" style="--fill: 90%"></div>
+              </div>
+            </div>
+
+            <!-- 4. Python -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="analysis">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt-soft text-cobalt">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-cobalt tabular-nums">86%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Python</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Pandas, NumPy, Matplotlib &amp; Seaborn for EDA &amp; automation.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-cobalt" style="--fill: 86%"></div>
+              </div>
+            </div>
+
+            <!-- 5. MySQL -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="database">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt-soft text-cobalt">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="6" rx="2" /><rect x="2" y="14" width="20" height="6" rx="2" /><path d="M6 7h.01M6 17h.01" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-cobalt tabular-nums">88%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">MySQL</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Relational schema design, indexing, views &amp; stored queries.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-cobalt" style="--fill: 88%"></div>
+              </div>
+            </div>
+
+            <!-- 6. SQLite -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="database">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-ink">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7" /><ellipse cx="12" cy="7" rx="8" ry="4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-ink-soft tabular-nums">84%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">SQLite</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Lightweight local storage for prototypes &amp; Streamlit apps.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-ink" style="--fill: 84%"></div>
+              </div>
+            </div>
+
+            <!-- 7. Jupyter Notebook -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="analysis">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-soft text-amber">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-amber tabular-nums">88%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Jupyter Notebook</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Interactive EDA walkthroughs, statistics &amp; chart notebooks.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-amber" style="--fill: 88%"></div>
+              </div>
+            </div>
+
+            <!-- 8. Tableau -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="bi">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="14" y="14" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-teal tabular-nums">78%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Tableau</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Story points, calculated fields &amp; executive scorecards.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-teal" style="--fill: 78%"></div>
+              </div>
+            </div>
+
+            <!-- 9. Streamlit -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="bi">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-cobalt-soft text-cobalt">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-cobalt tabular-nums">82%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Streamlit</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Live shareable Python dashboards with filter widgets.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-cobalt" style="--fill: 82%"></div>
+              </div>
+            </div>
+
+            <!-- 10. Web Scraping & APIs -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="workflow">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-soft text-amber">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-amber tabular-nums">80%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Web Scraping &amp; APIs</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">BeautifulSoup, Requests &amp; raw JSON/REST data extraction.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-amber" style="--fill: 80%"></div>
+              </div>
+            </div>
+
+            <!-- 11. VS Code -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="workflow">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-sand text-ink">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-ink-soft tabular-nums">90%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">VS Code</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Python scripts, SQL extensions, HTML/CSS &amp; debugging.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-ink" style="--fill: 90%"></div>
+              </div>
+            </div>
+
+            <!-- 12. Git & GitHub -->
+            <div class="tool-card reveal card-surface-hover p-5" data-category="workflow">
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
+                  <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="18" cy="18" r="3" /><circle cx="6" cy="6" r="3" /><path d="M6 21V9a9 9 0 0 0 9 9" />
+                  </svg>
+                </div>
+                <span class="font-mono text-[11px] font-semibold text-teal tabular-nums">85%</span>
+              </div>
+              <h3 class="mt-4 font-display text-base font-bold text-ink">Git &amp; GitHub</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">Branching, README docs, GitHub Pages &amp; Vercel hosting.</p>
+              <div class="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-sand">
+                <div class="skill-bar-fill h-full rounded-full bg-teal" style="--fill: 85%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytical Foundations Band -->
+          <div class="reveal mt-8 rounded-2xl border border-line bg-surface p-5 sm:p-6">
+            <div class="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p class="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-cobalt">
+                  Foundational Knowledge
+                </p>
+                <p class="mt-1 font-display text-base font-bold text-ink">
+                  Beyond tools — solid grounding in data formats &amp; quantitative math
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="tag-pill">Structured / CSV / Tabular</span>
+                <span class="tag-pill">Unstructured Data</span>
+                <span class="tag-pill">Raw JSON &amp; APIs</span>
+                <span class="tag-pill">Statistics &amp; KPI Design</span>
+                <span class="tag-pill">Probability &amp; A/B Tests</span>
+                <span class="tag-pill">Linear Algebra</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           FEATURED PROJECTS SECTION (Filterable + Interactive Case Study Modal)
+           ================================================================= -->
+      <section id="projects" class="border-y border-line bg-sand/55 py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <span class="section-kicker">
+                <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+                04 / Selected Work
+              </span>
+              <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+                Featured Case Studies
+              </h2>
+              <p class="mt-2.5 max-w-xl text-sm leading-6 text-ink-soft sm:text-base">
+                Each project documents the business question, data source, cleaning workflow, visual evidence, and actionable recommendation.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects by tool">
+              <button type="button" class="filter-tab is-active" data-project-filter="all" aria-pressed="true">All (4)</button>
+              <button type="button" class="filter-tab" data-project-filter="Power BI" aria-pressed="false">Power BI</button>
+              <button type="button" class="filter-tab" data-project-filter="SQL" aria-pressed="false">SQL</button>
+              <button type="button" class="filter-tab" data-project-filter="Python" aria-pressed="false">Python</button>
+              <button type="button" class="filter-tab" data-project-filter="Excel" aria-pressed="false">Excel</button>
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="mt-10 grid gap-6 md:grid-cols-2">
+            <!-- Project 1: Retail Sales & Margin Command Center -->
+            <article class="project-card reveal card-surface-hover flex flex-col overflow-hidden" data-tags="Power BI,Excel,SQL">
+              <!-- Live Crisp Vector Visual Preview -->
+              <div class="border-b border-line bg-ink p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">Monthly Revenue &amp; Margin</p>
+                    <p class="mt-0.5 font-display text-xl font-bold tabular-nums">₹4.82 Cr <span class="ml-1.5 rounded-full bg-teal/30 px-2 py-0.5 font-mono text-[11px] font-medium text-emerald-300">+16.4% YoY</span></p>
+                  </div>
+                  <span class="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[10px] text-slate-200">Power BI</span>
+                </div>
+                <svg viewBox="0 0 360 96" class="mt-4 w-full" aria-label="Mini bar and trend chart showing monthly retail sales growth">
+                  <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                    <line x1="0" y1="24" x2="360" y2="24" />
+                    <line x1="0" y1="52" x2="360" y2="52" />
+                    <line x1="0" y1="80" x2="360" y2="80" />
+                  </g>
+                  <g fill="rgba(59,130,246,0.45)">
+                    <rect x="14" y="54" width="26" height="26" rx="4" />
+                    <rect x="58" y="46" width="26" height="34" rx="4" />
+                    <rect x="102" y="49" width="26" height="31" rx="4" />
+                    <rect x="146" y="34" width="26" height="46" rx="4" />
+                    <rect x="190" y="38" width="26" height="42" rx="4" />
+                    <rect x="234" y="22" width="26" height="58" rx="4" fill="#3b82f6" />
+                    <rect x="278" y="16" width="26" height="64" rx="4" fill="#60a5fa" />
+                    <rect x="322" y="10" width="26" height="70" rx="4" fill="#f59e0b" />
+                  </g>
+                  <path d="M27 52 L71 42 L115 45 L159 30 L203 33 L247 19 L291 14 L335 8" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <g fill="#94a3b8" font-size="9" font-family="JetBrains Mono, monospace">
+                    <text x="19" y="93">MAY</text><text x="63" y="93">JUN</text><text x="107" y="93">JUL</text><text x="151" y="93">AUG</text><text x="195" y="93">SEP</text><text x="239" y="93">OCT</text><text x="283" y="93">NOV</text><text x="327" y="93">DEC</text>
+                  </g>
+                </svg>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">Retail Analytics</span>
+                  <span class="font-mono text-[11px] text-muted tabular-nums">2025</span>
+                </div>
+                <h3 class="mt-2 font-display text-xl font-bold text-ink">Retail Sales &amp; Margin Command Center</h3>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">
+                  Consolidated 120+ store CSV exports with Power Query and a Star Schema model to reveal why West-region homeware drove 41% of Q4 gross margin.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="tag-pill">Power BI</span>
+                  <span class="tag-pill">DAX</span>
+                  <span class="tag-pill">Excel</span>
+                  <span class="tag-pill">SQL</span>
+                </div>
+                <div class="mt-auto flex items-center justify-between border-t border-line pt-4">
+                  <span class="text-xs font-semibold text-teal">38% faster reporting</span>
+                  <button
+                    type="button"
+                    data-project-id="retail"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-cobalt cursor-pointer"
+                  >
+                    Read Case Study
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 2: Customer Churn & Cohort Retention -->
+            <article class="project-card reveal reveal-delay-1 card-surface-hover flex flex-col overflow-hidden" data-tags="SQL,Python">
+              <div class="border-b border-line bg-[#10203a] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">SaaS Retention Cohort Heatmap</p>
+                    <p class="mt-0.5 font-display text-xl font-bold tabular-nums">74.2% <span class="ml-1.5 rounded-full bg-amber/25 px-2 py-0.5 font-mono text-[11px] font-medium text-amber-200">M3 Retention</span></p>
+                  </div>
+                  <span class="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[10px] text-slate-200">MySQL</span>
+                </div>
+                <!-- Crisp CSS Cohort Heatmap -->
+                <div class="mt-4 grid grid-cols-6 gap-1.5 font-mono text-[10px] tabular-nums" aria-label="Sample 3-month retention cohort heatmap">
+                  <span class="text-slate-400"></span>
+                  <span class="text-center text-slate-400">M0</span><span class="text-center text-slate-400">M1</span><span class="text-center text-slate-400">M2</span><span class="text-center text-slate-400">M3</span><span class="text-center text-slate-400">M4</span>
+
+                  <span class="self-center text-slate-300">Q1</span>
+                  <span class="rounded py-1.5 text-center bg-blue-600 text-white">100</span>
+                  <span class="rounded py-1.5 text-center bg-blue-500/80 text-white">81</span>
+                  <span class="rounded py-1.5 text-center bg-blue-500/60 text-white">72</span>
+                  <span class="rounded py-1.5 text-center bg-blue-400/45 text-white">64</span>
+                  <span class="rounded py-1.5 text-center bg-blue-400/35 text-slate-100">59</span>
+
+                  <span class="self-center text-slate-300">Q2</span>
+                  <span class="rounded py-1.5 text-center bg-blue-600 text-white">100</span>
+                  <span class="rounded py-1.5 text-center bg-blue-500/85 text-white">84</span>
+                  <span class="rounded py-1.5 text-center bg-blue-500/70 text-white">77</span>
+                  <span class="rounded py-1.5 text-center bg-blue-500/55 text-white">70</span>
+                  <span class="rounded py-1.5 text-center bg-blue-400/45 text-white">65</span>
+
+                  <span class="self-center text-slate-300">Q3</span>
+                  <span class="rounded py-1.5 text-center bg-blue-600 text-white">100</span>
+                  <span class="rounded py-1.5 text-center bg-emerald-500/85 text-white">88</span>
+                  <span class="rounded py-1.5 text-center bg-emerald-500/70 text-white">81</span>
+                  <span class="rounded py-1.5 text-center bg-emerald-500/60 text-white">74</span>
+                  <span class="rounded py-1.5 text-center bg-emerald-500/50 text-white">71</span>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">Product Analytics</span>
+                  <span class="font-mono text-[11px] text-muted tabular-nums">2024</span>
+                </div>
+                <h3 class="mt-2 font-display text-xl font-bold text-ink">Customer Churn &amp; Retention Cohort Study</h3>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">
+                  Queried 1.1M+ MySQL user events using window functions and visualized retention drop-offs in Python to uncover high-risk Day-14 inactivity signals.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="tag-pill">SQL</span>
+                  <span class="tag-pill">MySQL</span>
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">Seaborn</span>
+                </div>
+                <div class="mt-auto flex items-center justify-between border-t border-line pt-4">
+                  <span class="text-xs font-semibold text-teal">+11.4% Day-30 activation</span>
+                  <button
+                    type="button"
+                    data-project-id="churn"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-cobalt cursor-pointer"
+                  >
+                    Read Case Study
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 3: Workforce & Employee Attrition Dashboard -->
+            <article class="project-card reveal card-surface-hover flex flex-col overflow-hidden" data-tags="Excel,Python">
+              <div class="border-b border-line bg-[#16322f] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-teal-200/75">Workforce &amp; Attrition Split</p>
+                    <p class="mt-0.5 font-display text-xl font-bold tabular-nums">1,470 Staff <span class="ml-1.5 rounded-full bg-white/15 px-2 py-0.5 font-mono text-[11px] font-medium text-teal-100">13.8% Attrition</span></p>
+                  </div>
+                  <span class="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[10px] text-teal-100">Excel + App</span>
+                </div>
+                <!-- Horizontal Breakdown Bars -->
+                <div class="mt-5 space-y-2.5 font-mono text-[10px] tabular-nums">
+                  <div>
+                    <div class="flex justify-between text-teal-100/90"><span>Sales</span><span>20.6%</span></div>
+                    <div class="mt-1 h-2 overflow-hidden rounded-full bg-white/15"><div class="h-full w-[76%] rounded-full bg-amber"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-teal-100/90"><span>Operations</span><span>14.2%</span></div>
+                    <div class="mt-1 h-2 overflow-hidden rounded-full bg-white/15"><div class="h-full w-[54%] rounded-full bg-teal-300"></div></div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-teal-100/90"><span>Engineering</span><span>9.4%</span></div>
+                    <div class="mt-1 h-2 overflow-hidden rounded-full bg-white/15"><div class="h-full w-[35%] rounded-full bg-emerald-400"></div></div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">People Analytics</span>
+                  <span class="font-mono text-[11px] text-muted tabular-nums">2024</span>
+                </div>
+                <h3 class="mt-2 font-display text-xl font-bold text-ink">Employee Attrition &amp; Dept. Analytics App</h3>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">
+                  Cleaned raw Excel HR records, validated overtime and tenure correlations in Jupyter, and deployed an interactive Streamlit dashboard for HR leads.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="tag-pill">Excel</span>
+                  <span class="tag-pill">Jupyter</span>
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">Streamlit</span>
+                </div>
+                <div class="mt-auto flex items-center justify-between border-t border-line pt-4">
+                  <span class="text-xs font-semibold text-teal">Live interactive filters</span>
+                  <button
+                    type="button"
+                    data-project-id="attrition"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-cobalt cursor-pointer"
+                  >
+                    Read Case Study
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 4: E-Commerce Pricing Pipeline -->
+            <article class="project-card reveal reveal-delay-1 card-surface-hover flex flex-col overflow-hidden" data-tags="Python,SQL">
+              <div class="border-b border-line bg-[#1e293b] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-slate-400">Automated ETL Data Pipeline</p>
+                    <p class="mt-0.5 font-display text-xl font-bold tabular-nums">4,800 SKUs <span class="ml-1.5 rounded-full bg-blue-500/25 px-2 py-0.5 font-mono text-[11px] font-medium text-blue-200">Daily Sync</span></p>
+                  </div>
+                  <span class="rounded-lg border border-white/15 bg-white/10 px-2.5 py-1 font-mono text-[10px] text-slate-200">SQLite + API</span>
+                </div>
+                <!-- Pipeline Diagram -->
+                <div class="mt-5 grid grid-cols-3 items-center gap-2 text-center font-mono text-[10px]">
+                  <div class="rounded-xl border border-white/15 bg-white/10 px-2 py-3">
+                    <span class="block text-amber-300 font-semibold">EXTRACT</span>
+                    <span class="mt-1 block text-[9px] text-slate-300">JSON API / HTML</span>
+                  </div>
+                  <div class="rounded-xl border border-blue-400/40 bg-blue-500/20 px-2 py-3">
+                    <span class="block text-blue-200 font-semibold">TRANSFORM</span>
+                    <span class="mt-1 block text-[9px] text-slate-200">Pandas Clean</span>
+                  </div>
+                  <div class="rounded-xl border border-emerald-400/40 bg-emerald-500/20 px-2 py-3">
+                    <span class="block text-emerald-200 font-semibold">LOAD &amp; BI</span>
+                    <span class="mt-1 block text-[9px] text-slate-200">SQLite → Alerts</span>
+                  </div>
+                </div>
+                <p class="mt-3 text-center font-mono text-[9px] text-slate-400">Price drift alerts triggered automatically when margin drops &gt; 4%</p>
+              </div>
+              <div class="flex flex-1 flex-col p-6">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">Data Engineering</span>
+                  <span class="font-mono text-[11px] text-muted tabular-nums">2023</span>
+                </div>
+                <h3 class="mt-2 font-display text-xl font-bold text-ink">E-Commerce Price Monitor &amp; SQLite Pipeline</h3>
+                <p class="mt-2 text-sm leading-6 text-ink-soft">
+                  Built a Python scraping and JSON ingestion script storing daily competitor price history inside SQLite for quick margin-gap queries and Excel exports.
+                </p>
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  <span class="tag-pill">Python</span>
+                  <span class="tag-pill">Web Scraping</span>
+                  <span class="tag-pill">SQLite</span>
+                  <span class="tag-pill">REST JSON</span>
+                </div>
+                <div class="mt-auto flex items-center justify-between border-t border-line pt-4">
+                  <span class="text-xs font-semibold text-teal">6 hrs/wk saved manually</span>
+                  <button
+                    type="button"
+                    data-project-id="pricing"
+                    class="inline-flex items-center gap-1.5 text-sm font-semibold text-ink transition-colors hover:text-cobalt cursor-pointer"
+                  >
+                    Read Case Study
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           EDUCATION & CERTIFICATIONS SECTION
+           ================================================================= -->
+      <section id="education" class="py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal">
+            <span class="section-kicker">
+              <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+              05 / Academic Background
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              Education &amp; Certifications
+            </h2>
+            <p class="mt-2.5 max-w-xl text-sm leading-6 text-ink-soft sm:text-base">
+              Formal computer science education paired with focused analytics coursework and industry credentials.
+            </p>
+          </div>
+
+          <div class="mt-10 grid gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+            <!-- Education Column -->
+            <div class="space-y-5">
+              <!-- Degree 1 -->
+              <article class="reveal card-surface p-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cobalt-soft text-cobalt">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M22 10 12 5 2 10l10 5 10-5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h3 class="font-display text-lg font-bold text-ink">
+                        PG Program in Data Science &amp; Data Analytics
+                      </h3>
+                      <span class="rounded-full bg-cobalt-soft px-3 py-0.5 font-mono text-[11px] font-semibold text-cobalt tabular-nums">
+                        2025 – 2026
+                      </span>
+                    </div>
+                    <p class="mt-1 text-sm font-medium text-ink-soft">
+                      Tops Technologies / Applied Analytics Institute · India
+                    </p>
+                    <p class="mt-3 text-sm leading-6 text-muted">
+                      Hands-on specialization covering IT industry fundamentals, Excel analytics, SQL/MySQL/SQLite, Python in Jupyter, Power BI, Streamlit apps, Statistics, Linear Algebra, Probability, and GitHub/Vercel portfolio hosting.
+                    </p>
+                    <div class="mt-3.5 flex flex-wrap gap-1.5">
+                      <span class="tag-pill">Statistics &amp; Probability</span>
+                      <span class="tag-pill">SQL &amp; MySQL</span>
+                      <span class="tag-pill">Power BI</span>
+                      <span class="tag-pill">Streamlit</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Degree 2 -->
+              <article class="reveal reveal-delay-1 card-surface p-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sand text-ink">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h3 class="font-display text-lg font-bold text-ink">
+                        Bachelor of Technology (B.Tech) — Computer Science
+                      </h3>
+                      <span class="rounded-full border border-line bg-paper px-3 py-0.5 font-mono text-[11px] font-medium text-ink-soft tabular-nums">
+                        2019 – 2022
+                      </span>
+                    </div>
+                    <p class="mt-1 text-sm font-medium text-ink-soft">
+                      Savitribai Phule Pune University (Sample University)
+                    </p>
+                    <p class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-teal-soft px-2.5 py-0.5 font-mono text-[11px] font-semibold text-teal tabular-nums">
+                      CGPA: 8.4 / 10 · First Class Distinction
+                    </p>
+                    <p class="mt-3 text-sm leading-6 text-muted">
+                      Core coursework: Database Management Systems (DBMS), Data Structures, Discrete Mathematics, Python Programming, Computer Networks, and Software Engineering.
+                    </p>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Degree 3 -->
+              <article class="reveal reveal-delay-2 card-surface p-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-soft text-amber">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="8" r="6" /><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+                    </svg>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <h3 class="font-display text-lg font-bold text-ink">
+                        Higher Secondary (12th — Science &amp; Mathematics)
+                      </h3>
+                      <span class="rounded-full border border-line bg-paper px-3 py-0.5 font-mono text-[11px] font-medium text-ink-soft tabular-nums">
+                        2017 – 2019
+                      </span>
+                    </div>
+                    <p class="mt-1 text-sm font-medium text-ink-soft">
+                      State Board of Secondary &amp; Higher Secondary Education
+                    </p>
+                    <p class="mt-2 inline-flex items-center gap-1.5 rounded-full bg-sand px-2.5 py-0.5 font-mono text-[11px] font-semibold text-ink tabular-nums">
+                      Score: 89.2% · Mathematics: 94/100
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Certifications Column -->
+            <div class="space-y-4">
+              <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
+                Verified Credentials
+              </p>
+
+              <div class="reveal card-surface p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="font-mono text-[10px] font-medium uppercase tracking-wider text-amber">Microsoft</p>
+                    <h3 class="mt-1 font-display text-base font-bold text-ink">
+                      Power BI Data Analyst Associate (PL-300)
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-amber-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-amber">2025</span>
+                </div>
+                <p class="mt-2 text-xs leading-5 text-muted">Data preparation, DAX modeling, report design &amp; workspace governance.</p>
+              </div>
+
+              <div class="reveal reveal-delay-1 card-surface p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="font-mono text-[10px] font-medium uppercase tracking-wider text-cobalt">Google</p>
+                    <h3 class="mt-1 font-display text-base font-bold text-ink">
+                      Google Data Analytics Certificate
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-cobalt-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-cobalt">2024</span>
+                </div>
+                <p class="mt-2 text-xs leading-5 text-muted">Ask, Prepare, Process, Analyze, Share &amp; Act capstone workflow.</p>
+              </div>
+
+              <div class="reveal reveal-delay-2 card-surface p-5">
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <p class="font-mono text-[10px] font-medium uppercase tracking-wider text-teal">HackerRank</p>
+                    <h3 class="mt-1 font-display text-base font-bold text-ink">
+                      SQL (Intermediate) &amp; Problem Solving
+                    </h3>
+                  </div>
+                  <span class="rounded-full bg-teal-soft px-2.5 py-0.5 font-mono text-[10px] font-semibold text-teal">2023</span>
+                </div>
+                <p class="mt-2 text-xs leading-5 text-muted">Multi-table joins, subqueries, aggregation logic &amp; window rankings.</p>
+              </div>
+
+              <!-- Continuous Learning Highlight -->
+              <div class="reveal reveal-delay-3 rounded-2xl border border-dashed border-line-strong bg-sand/70 p-5">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-cobalt">
+                  Currently Exploring
+                </p>
+                <p class="mt-1.5 text-sm font-semibold text-ink">
+                  Applied ML, dbt Core &amp; A/B Experimentation
+                </p>
+                <p class="mt-1 text-xs leading-5 text-muted">
+                  Sharpening statistical inference, predictive modeling fundamentals, and modern analytics engineering patterns.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           TESTIMONIALS / ENDORSEMENTS SECTION (Generated Human Avatars)
+           ================================================================= -->
+      <section id="testimonials" class="border-y border-line bg-sand/55 py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal text-center">
+            <span class="section-kicker justify-center">
+              <span class="h-1.5 w-1.5 rounded-full bg-cobalt"></span>
+              06 / Recommendations
+            </span>
+            <h2 class="mt-3 font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">
+              What colleagues &amp; mentors say
+            </h2>
+          </div>
+
+          <div class="mt-12 grid gap-6 md:grid-cols-3">
+            <!-- Quote 1 -->
+            <figure class="reveal card-surface flex flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-1 text-amber" aria-label="5 out of 5 stars">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                </div>
+                <blockquote class="mt-4 text-sm leading-6 text-ink-soft">
+                  "Vaibhav replaced nine fragile weekly spreadsheets with a single Power BI report our regional heads still open every Monday morning. He asks sharp clarifying questions before touching a query."
+                </blockquote>
+              </div>
+              <figcaption class="mt-6 flex items-center gap-3.5 border-t border-line pt-4">
+                <img
+                  src="assets/images/avatar-priya.jpg"
+                  alt="Priya Nair portrait avatar"
+                  class="h-12 w-12 shrink-0 rounded-full object-cover object-top avatar-ring"
+                />
+                <div>
+                  <p class="font-display text-sm font-bold text-ink">Priya Nair</p>
+                  <p class="text-xs text-muted">Senior Analytics Manager, FinSight</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Quote 2 -->
+            <figure class="reveal reveal-delay-1 card-surface flex flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-1 text-amber" aria-label="5 out of 5 stars">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                </div>
+                <blockquote class="mt-4 text-sm leading-6 text-ink-soft">
+                  "His SQL cohort breakdown helped us stop guessing about trial churn. Vaibhav explains statistical nuance in plain English so product and leadership can act immediately."
+                </blockquote>
+              </div>
+              <figcaption class="mt-6 flex items-center gap-3.5 border-t border-line pt-4">
+                <img
+                  src="assets/images/avatar-rohan.jpg"
+                  alt="Rohan Kulkarni portrait avatar"
+                  class="h-12 w-12 shrink-0 rounded-full object-cover object-top avatar-ring"
+                />
+                <div>
+                  <p class="font-display text-sm font-bold text-ink">Rohan Kulkarni</p>
+                  <p class="text-xs text-muted">Product Lead, MetricPulse Solutions</p>
+                </div>
+              </figcaption>
+            </figure>
+
+            <!-- Quote 3 -->
+            <figure class="reveal reveal-delay-2 card-surface flex flex-col justify-between p-6">
+              <div>
+                <div class="flex items-center gap-1 text-amber" aria-label="5 out of 5 stars">
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                  <svg class="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M10 1.5 12.6 7l6 .8-4.4 4.2 1 6-5.2-2.9L4.8 18l1-6L1.4 7.8l6-.8L10 1.5z" /></svg>
+                </div>
+                <blockquote class="mt-4 text-sm leading-6 text-ink-soft">
+                  "Rarely do you see an early-career analyst document data sources, edge cases, and limitations with this much discipline. Vaibhav brings genuine rigor to every notebook and dashboard."
+                </blockquote>
+              </div>
+              <figcaption class="mt-6 flex items-center gap-3.5 border-t border-line pt-4">
+                <img
+                  src="assets/images/avatar-ananya.jpg"
+                  alt="Dr. Ananya Deshmukh portrait avatar"
+                  class="h-12 w-12 shrink-0 rounded-full object-cover object-top avatar-ring"
+                />
+                <div>
+                  <p class="font-display text-sm font-bold text-ink">Dr. Ananya Deshmukh</p>
+                  <p class="text-xs text-muted">Senior Data Science Mentor</p>
+                </div>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           CONTACT SECTION
+           ================================================================= -->
+      <section id="contact" class="py-20 lg:py-26">
+        <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div class="reveal overflow-hidden rounded-[2rem] border border-line bg-surface shadow-[0_24px_60px_-24px_rgba(15,23,42,0.16)] lg:grid lg:grid-cols-[0.95fr_1.05fr]">
+            <!-- Dark Info Panel -->
+            <div class="relative flex flex-col justify-between bg-ink p-8 text-white sm:p-10">
+              <div>
+                <div class="flex items-center gap-3.5">
+                  <img
+                    src="assets/images/vaibhav-hero.jpg"
+                    alt="Vaibhav Sharma contact avatar"
+                    class="h-14 w-14 rounded-full object-cover object-top ring-2 ring-white/25"
+                    />
+                  <div>
+                    <p class="font-display text-base font-bold">Vaibhav Sharma</p>
+                    <p class="inline-flex items-center gap-1.5 text-xs text-emerald-300">
+                      <span class="status-pulse" aria-hidden="true"></span>
+                      Typically replies within 24 hrs
+                    </p>
+                  </div>
+                </div>
+
+                <h2 class="mt-8 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">
+                  Let's turn your data into clarity.
+                </h2>
+                <p class="mt-4 text-sm leading-6 text-slate-300 sm:text-base">
+                  Open to full-time Data Analyst / BI Analyst roles, freelance dashboard projects, and collaborative analytics challenges.
+                </p>
+
+                <!-- Contact Channels -->
+                <div class="mt-8 space-y-3.5 text-sm">
+                  <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                    <span class="flex items-center gap-2.5 truncate">
+                      <svg class="h-4.5 w-4.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></svg>
+                      <span id="contactEmail" class="truncate text-slate-100">vaibhav.sharma.analytics@gmail.com</span>
+                    </span>
+                    <button
+                      id="copyEmailBtn"
+                      type="button"
+                      class="rounded-lg bg-white/10 px-2.5 py-1 font-mono text-[11px] font-medium text-white transition-colors hover:bg-cobalt cursor-pointer"
+                    >
+                      Copy
+                    </button>
+                  </div>
+
+                  <div class="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-slate-100">
+                    <svg class="h-4.5 w-4.5 shrink-0 text-amber" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                    <span>Pune, Maharashtra, India · Open to Remote</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-8 flex flex-wrap gap-2.5 pt-6 border-t border-white/10">
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt"
+                >
+                  GitHub ↗
+                </a>
+                <button
+                  type="button"
+                  data-open-resume
+                  class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-amber hover:text-ink cursor-pointer"
+                >
+                  Print Resume
+                </button>
+              </div>
+            </div>
+
+            <!-- Form Panel -->
+            <div class="p-8 sm:p-10">
+              <h3 class="font-display text-xl font-bold text-ink">Send a quick message</h3>
+              <p class="mt-1 text-sm text-muted">Have a role, project, or dataset question? Drop the details below.</p>
+
+              <form id="contactForm" class="mt-6 space-y-4" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="senderName" class="block text-xs font-semibold text-ink">Your Name *</label>
+                    <input
+                      id="senderName"
+                      name="name"
+                      type="text"
+                      required
+                      placeholder="e.g. Neha Patel"
+                      class="mt-1.5 w-full rounded-xl border border-line-strong bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:bg-surface focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="senderEmail" class="block text-xs font-semibold text-ink">Email Address *</label>
+                    <input
+                      id="senderEmail"
+                      name="email"
+                      type="email"
+                      required
+                      placeholder="you@company.com"
+                      class="mt-1.5 w-full rounded-xl border border-line-strong bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:bg-surface focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="senderTopic" class="block text-xs font-semibold text-ink">What is this about?</label>
+                  <select
+                    id="senderTopic"
+                    name="topic"
+                    class="mt-1.5 w-full rounded-xl border border-line-strong bg-paper px-4 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:bg-surface focus:outline-none"
+                  >
+                    <option>Full-time Data Analyst role</option>
+                    <option>BI Dashboard / Power BI project</option>
+                    <option>SQL / Python analysis collaboration</option>
+                    <option>General networking &amp; feedback</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="senderMessage" class="block text-xs font-semibold text-ink">Message *</label>
+                  <textarea
+                    id="senderMessage"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Share a quick overview of the role, dataset, or timeline..."
+                    class="mt-1.5 w-full resize-none rounded-xl border border-line-strong bg-paper px-4 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:bg-surface focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <p id="formError" class="hidden rounded-xl bg-amber-soft px-3.5 py-2 text-xs font-medium text-amber" role="alert"></p>
+
+                <button type="submit" class="btn-cobalt w-full sm:w-auto">
+                  Send Message
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m22 2-7 20-4-9-9-4Z" /><path d="M22 2 11 13" />
+                  </svg>
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         =================================================================== -->
+    <footer class="border-t border-line bg-surface py-10">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6 lg:px-8">
+        <div class="flex items-center gap-3">
+          <img
+            src="assets/images/vaibhav-hero.jpg"
+            alt="Vaibhav Sharma footer avatar"
+            class="h-9 w-9 rounded-full object-cover object-top avatar-ring"
+          />
+          <div>
+            <p class="font-display text-sm font-bold text-ink">Vaibhav Sharma</p>
+            <p class="text-xs text-muted">© <span id="year">2026</span> · Built with HTML, CSS &amp; Tailwind CSS v4</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium text-muted">
+          <a href="#about" class="hover:text-cobalt">About</a>
+          <a href="#experience" class="hover:text-cobalt">Experience</a>
+          <a href="#tools" class="hover:text-cobalt">Tools</a>
+          <a href="#projects" class="hover:text-cobalt">Projects</a>
+          <a href="#education" class="hover:text-cobalt">Education</a>
+          <a href="#home" class="inline-flex items-center gap-1 font-semibold text-ink hover:text-cobalt">
+            Back to top ↑
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         PROJECT CASE STUDY MODAL
+         =================================================================== -->
+    <div id="projectModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+      <div class="modal-panel p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
+          <div>
+            <p id="modalCategory" class="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-cobalt"></p>
+            <h3 id="modalTitle" class="mt-1 font-display text-2xl font-extrabold text-ink"></h3>
+          </div>
+          <button
+            id="closeProjectModal"
+            type="button"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-paper text-ink-soft transition-colors hover:border-cobalt hover:text-cobalt cursor-pointer"
+            aria-label="Close case study modal"
+          >
+            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+        <div id="modalBody" class="mt-5 space-y-5 text-sm leading-6 text-ink-soft"></div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         RESUME SUMMARY MODAL (Printable)
+         =================================================================== -->
+    <div id="resumeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" aria-hidden="true">
+      <div class="modal-panel p-6 sm:p-8">
+        <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
+          <div class="flex items-center gap-3.5">
+            <img
+              src="assets/images/vaibhav-hero.jpg"
+              alt="Vaibhav Sharma resume avatar"
+              class="h-12 w-12 rounded-full object-cover object-top avatar-ring"
+            />
+            <div>
+              <h3 id="resumeModalTitle" class="font-display text-xl font-extrabold text-ink">Vaibhav Sharma</h3>
+              <p class="text-xs font-medium text-cobalt">Data Analyst · SQL · Power BI · Python · Excel</p>
+            </div>
+          </div>
+          <button
+            id="closeResumeModal"
+            type="button"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-line bg-paper text-ink-soft transition-colors hover:border-cobalt hover:text-cobalt cursor-pointer"
+            aria-label="Close resume summary"
+          >
+            <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
+          </button>
+        </div>
+
+        <div class="mt-5 space-y-5 text-sm text-ink-soft">
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Summary</p>
+            <p class="mt-1.5 leading-6">
+              Detail-oriented Data Analyst with 2.5+ years of experience cleaning multi-million-row datasets, designing Star Schema Power BI dashboards, automating SQL &amp; Python reporting pipelines, and communicating actionable insights to cross-functional leaders.
+            </p>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="rounded-xl bg-paper p-4 border border-line">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Experience</p>
+              <ul class="mt-2 space-y-1.5 text-xs leading-5">
+                <li><strong>FinSight Retail Analytics</strong> — Data Analyst (2024–Present)</li>
+                <li><strong>MetricPulse Solutions</strong> — Junior Data Analyst (2023–2024)</li>
+                <li><strong>BrightCart Commerce</strong> — Analytics Intern (2022)</li>
+              </ul>
+            </div>
+            <div class="rounded-xl bg-paper p-4 border border-line">
+              <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Education</p>
+              <ul class="mt-2 space-y-1.5 text-xs leading-5">
+                <li><strong>PG Program</strong> — Data Science &amp; Analytics (2025–2026)</li>
+                <li><strong>B.Tech CS</strong> — 8.4/10 CGPA (2019–2022)</li>
+                <li><strong>12th Science</strong> — 89.2% (2017–2019)</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Core Tools</p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              <span class="tag-pill">Excel (Power Query)</span>
+              <span class="tag-pill">SQL</span>
+              <span class="tag-pill">MySQL</span>
+              <span class="tag-pill">SQLite</span>
+              <span class="tag-pill">Power BI (DAX)</span>
+              <span class="tag-pill">Tableau</span>
+              <span class="tag-pill">Python</span>
+              <span class="tag-pill">Jupyter</span>
+              <span class="tag-pill">Streamlit</span>
+              <span class="tag-pill">Web Scraping</span>
+              <span class="tag-pill">VS Code</span>
+              <span class="tag-pill">Git &amp; GitHub</span>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-end gap-3 border-t border-line pt-4">
+            <button type="button" id="printPortfolioBtn" class="btn-primary">
+              Print / Save as PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         TOAST NOTIFICATION
+         =================================================================== -->
+    <div
+      id="toast"
+      class="toast flex items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-xs font-semibold text-white shadow-xl"
+      role="status"
+      aria-live="polite"
+    >
+      <span class="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500 text-ink">
+        <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m20 6-11 11-5-5" /></svg>
+      </span>
+      <span id="toastMessage">Done!</span>
+    </div>
+
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>

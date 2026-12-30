@@ -14,16 +14,22 @@ A responsive, static personal portfolio built with **HTML5**, **CSS3**, **Tailwi
 ```text
 vaibhav-portfolio/
 ├── index.html
+├── favicon.svg
 ├── package.json
 ├── src/
 │   └── input.css              # Tailwind CSS v4 entry (@import "tailwindcss" + @theme)
-└── assets/
-    ├── css/
-    │   ├── output.css         # Compiled Tailwind CSS v4 stylesheet
-    │   └── custom.css         # Left drawer transitions, reveals, charts & print styles
-    ├── js/
-    │   └── main.js            # Drawer, scrollspy, filters, modals, counters & form
-    └── images/                # Local avatar portraits & workspace imagery
+├── assets/
+│   ├── css/
+│   │   ├── output.css         # Compiled Tailwind CSS v4 stylesheet
+│   │   └── custom.css         # Left drawer transitions, reveals, charts & print styles
+│   ├── js/
+│   │   └── main.js            # Drawer, scrollspy, filters, modals, counters & form
+│   └── images/                # Local avatar portraits & workspace imagery
+└── public/                    # Self-contained deployable static folder (Vercel / GitHub Pages)
+    ├── index.html
+    ├── favicon.svg
+    ├── robots.txt
+    └── assets/                # Synced CSS, JS, and avatar images
 ```
 
 ## Updating Content

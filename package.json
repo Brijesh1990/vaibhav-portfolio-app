@@ -3,7 +3,9 @@
   "version": "1.0.0",
   "description": "Responsive Data Analytics Portfolio for Vaibhav Sharma built with HTML, CSS, and Tailwind CSS v4.",
   "scripts": {
-    "build": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/input.css -o ./assets/css/output.css --minify",
+    "build:css": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/input.css -o ./assets/css/output.css --minify",
+    "sync:public": "node -e \"const fs=require('fs'),path=require('path');fs.mkdirSync('public/assets',{recursive:true});fs.copyFileSync('index.html','public/index.html');fs.copyFileSync('favicon.svg','public/favicon.svg');fs.cpSync('assets','public/assets',{recursive:true});\"",
+    "build": "npm run build:css && npm run sync:public",
     "watch": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/input.css -o ./assets/css/output.css --watch"
   },
   "devDependencies": {
