@@ -1,0 +1,15 @@
+{
+  "name": "vaibhav-portfolio",
+  "version": "1.0.0",
+  "description": "Responsive Data Analytics Portfolio for Vaibhav Sharma built with HTML, CSS, and Tailwind CSS v4.",
+  "scripts": {
+    "build": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/input.css -o ./assets/css/output.css --minify",
+    "watch": "node ./node_modules/@tailwindcss/cli/dist/index.mjs -i ./src/input.css -o ./assets/css/output.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  },
+  "license": "ISC",
+  "type": "commonjs"
+}
